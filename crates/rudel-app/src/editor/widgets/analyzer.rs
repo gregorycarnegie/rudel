@@ -182,7 +182,7 @@ pub(super) fn paint_spectrum(
         (rect.width().round() as usize).clamp(1, 2048),
         (rect.height().round() as usize).clamp(1, 2048),
     );
-    if state.image.as_ref().map(|i| i.size) != Some([w, h]) {
+    if state.image.as_ref().map(|i| i.resolution()) != Some([w, h]) {
         state.image = Some(egui::ColorImage::filled([w, h], egui::Color32::TRANSPARENT));
         state.tex = None;
     }
@@ -190,7 +190,7 @@ pub(super) fn paint_spectrum(
 
     // Scroll left by `speed` and clear the incoming columns.
     let speed = (options.speed.round() as usize).clamp(1, w);
-    for row in image.pixels.chunks_mut(w) {
+    for row in image.pixels_mut().chunks_mut(w) {
         row.copy_within(speed.., 0);
         row[w - speed..].fill(egui::Color32::TRANSPARENT);
     }
@@ -202,7 +202,7 @@ pub(super) fn paint_spectrum(
             continue;
         };
         for row in y..(y + 2).min(h) {
-            let px = &mut image.pixels[row * w + w - speed..row * w + w];
+            let px = &mut image.pixels_mut()[row * w + w - speed..row * w + w];
             for p in px {
                 if p.a() < alpha {
                     *p = egui::Color32::from_rgba_unmultiplied(r, g, b, alpha);

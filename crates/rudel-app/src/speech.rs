@@ -147,7 +147,7 @@ mod backend {
         let Ok(attribute) = attribute else {
             return String::new();
         };
-        let first = attribute.to_string();
+        let first = attribute.display().to_string();
         let first = first.split(';').next().unwrap_or_default();
         let Ok(lcid) = u32::from_str_radix(first, 16) else {
             return String::new();
@@ -180,7 +180,7 @@ mod backend {
                             locale: locale_of(&handle),
                             name: handle
                                 .GetDescription(0)
-                                .map(|d| d.to_string())
+                                .map(|d| d.display().to_string())
                                 .unwrap_or_default(),
                             handle,
                         })

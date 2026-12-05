@@ -13,6 +13,16 @@ This file starts at 0.7.0. Earlier history is in the git log.
 
 ## [Unreleased]
 
+## [0.25.1] — 2026-12-05
+
+### Changed
+
+- **Dependency updates.** eframe/egui/egui_kittest 0.37 → 0.38, `windows`
+  0.62 → 0.101, `naga` 30 → 31, `rstest` 0.28 → 0.29, `cc` 1.2 → 1.13, and
+  patch updates to `toml`, `xcap`, `ureq`, `opus-rs`, `midir`, `pest`,
+  `libloading` and `winresource`. The app code follows the egui and
+  `windows` API renames; behaviour is unchanged.
+
 ## [0.25.0] — 2026-11-16
 
 ### Added

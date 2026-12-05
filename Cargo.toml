@@ -5,7 +5,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.25.0"
+version = "0.25.1"
 edition = "2024"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/gregorycarnegie/rudel"
@@ -38,7 +38,7 @@ proptest = "1.12.0"
 googletest = { version = "0.14.4", default-features = false }
 # Named table cases (`#[case]`) and fixtures: each case is its own test, so
 # one failing row neither hides the rows after it nor goes unnamed.
-rstest = { version = "0.28.0", default-features = false }
+rstest = { version = "0.29.1", default-features = false }
 tempfile = "3.27.0"
 # The oracle golden tests: one named trial per golden case, read from the JSON
 # at run time (`harness = false`), so a case fails, filters and reports on its
@@ -49,7 +49,7 @@ stacker = "0.1.25"
 # WGSL with it — `rudel-app` validates a widget's shader before wgpu can abort
 # the process over it, `rudel-lang` checks the hydra port's output in tests — so
 # the version lives here to keep them from drifting apart.
-naga = { version = "30.0.2", features = ["wgsl-in"] }
+naga = { version = "31.0.1", features = ["wgsl-in"] }
 # `float_roundtrip`: serde_json's default float parser can land one ulp off the
 # correctly-rounded value, which is enough to flip a golden comparison against
 # JS-produced numbers (it did, on the bytebeat oracle).

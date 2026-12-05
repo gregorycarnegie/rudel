@@ -16,7 +16,7 @@ c-reference = ["dep:cc"]
 serde_json.workspace = true
 
 [build-dependencies]
-cc = { version = "1.2.63", optional = true }
+cc = { version = "1.13.0", optional = true }
 
 [[bench]]
 name = "engine"

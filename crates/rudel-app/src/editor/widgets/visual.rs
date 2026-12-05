@@ -266,7 +266,7 @@ pub(super) struct Feed {
 fn font_atlas(ctx: &egui::Context) -> Option<Arc<egui::ColorImage>> {
     let id = egui::Id::unique("rudel-hydra-feed-atlas");
     let now = ctx.input(|i| i.time);
-    let size = ctx.fonts(|f| f.font_image_size());
+    let size = ctx.fonts(|f| f.font_image_resolution());
     let last: Option<([usize; 2], f64)> = ctx.data(|d| d.get_temp(id));
     if last.is_some_and(|(s, at)| s == size && now - at < 0.5) {
         return None;

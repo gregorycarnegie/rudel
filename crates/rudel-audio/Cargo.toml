@@ -17,16 +17,16 @@ cpal = "0.18.2"
 # playback is why the decode is ours at all (see samples/decoding.rs).
 symphonia = { version = "0.6.1", features = ["all"] }
 # Csound is opened at runtime, never linked: see src/csound.rs.
-libloading = "0.9.0"
+libloading = "0.9.1"
 # Already in the graph via ureq; a decoder is not worth hand-rolling.
 base64 = "0.23.1"
 serde_json.workspace = true
-ureq = "3.4.2"
+ureq = "3.5.2"
 mp3lame-encoder = "0.3.0"
 vorbis_rs = "0.5.6"
 ogg = "0.9.2"
 flacenc = { version = "0.5.1", default-features = false }
-opus-rs = "0.1.37"
+opus-rs = "0.1.42"
 
 [dev-dependencies]
 rudel-mini.workspace = true
