@@ -243,6 +243,7 @@ fn log_and_log_values_write_lines_as_events_play() {
 
     // `logValues()` prints the event's controls; the `_log` key never reaches
     // the back-ends.
+    let _log = log_lock();
     drain_log();
     let pat = eval(r#"s("bd sd").logValues()"#).expect("eval");
     let events = query_controls(&pat, 1.0, 0.0, 1.0);

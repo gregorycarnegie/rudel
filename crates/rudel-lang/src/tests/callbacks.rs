@@ -445,6 +445,7 @@ fn fmap_maps_at_query_time_however_far_the_pattern_runs() {
 
 #[test]
 fn a_value_fmap_throws_on_is_kept_and_the_error_logged() {
+    let _log = log_lock();
     rudel_core::drain_log();
     let pat = eval(r#"n("0 1").fmap(v => { throw new Error('nope') })"#).expect("eval");
     assert_eq!(
@@ -475,6 +476,7 @@ fn a_value_fmap_throws_on_is_kept_and_the_error_logged() {
     "rarely: expected a function, got a number"
 )]
 fn a_bad_sometimes_function_silences_only_its_layer(#[case] layer: &str, #[case] logged: &str) {
+    let _log = log_lock();
     let src = format!(r#"stack(s("hh*4"), {layer})"#);
     let pat = eval(&src).unwrap_or_else(|e| panic!("{src}: {e}"));
     rudel_core::drain_log();

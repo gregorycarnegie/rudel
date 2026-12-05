@@ -6,6 +6,14 @@ pub(super) use super::super::{
 };
 pub(super) use rudel_core::{Frac, Pattern, Value};
 
+/// The log is process-global, and `drain_log` empties it for everyone: a test
+/// that drains it while another is between its own drains takes that test's
+/// lines. Every test that reads the log takes this first.
+pub(super) fn log_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
 pub(super) fn values(pat: &Pattern, b: i64, e: i64) -> Vec<Value> {
     let mut haps = pat.query_arc(Frac::int(b), Frac::int(e));
     haps.sort_by_key(|h| h.part.begin);
