@@ -63,7 +63,9 @@ pub fn main(init: std.process.Init) !void {
     const revision = parsed.value.object.get("builtin-baseline").?.string;
 
     if (!exists(vcpkg ++ "/.git")) {
-        try run(&.{ "git", "clone", "--no-checkout", "--filter=blob:none", "https://github.com/microsoft/vcpkg.git", vcpkg }, null);
+        // A full clone (~130 MB), not --filter=blob:none: vcpkg-tool 2026-10-29's own git
+        // calls on Windows can't resolve github.com, so a lazy blob fetch for a versioned port fails.
+        try run(&.{ "git", "clone", "--no-checkout", "https://github.com/microsoft/vcpkg.git", vcpkg }, null);
     }
     if ((try spawn(&.{ "git", "cat-file", "-e", revision }, vcpkg, true)).success() == false) {
         try run(&.{ "git", "fetch", "--depth=1", "origin", revision }, vcpkg);
