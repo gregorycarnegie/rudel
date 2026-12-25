@@ -21,7 +21,7 @@ libloading = "0.9.1"
 # Already in the graph via ureq; a decoder is not worth hand-rolling.
 base64 = "0.23.1"
 serde_json.workspace = true
-ureq = "3.5.2"
+ureq = "3.6.0"
 mp3lame-encoder = "0.3.0"
 vorbis_rs = "0.5.6"
 ogg = "0.9.2"
